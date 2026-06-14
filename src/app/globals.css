@@ -843,8 +843,9 @@ form label {
   }
 
   .hero-title {
-    font-size: clamp(2.35rem, 11.4vw, 3.15rem);
+    font-size: clamp(2.1rem, 10.4vw, 2.85rem);
     line-height: 1.02;
+    max-width: 100%;
   }
 
   .hero-description,
@@ -871,6 +872,20 @@ form label {
 
   .about-visual img {
     min-height: 300px;
+  }
+
+  .about-grid > div:first-child {
+    justify-self: center;
+    width: min(100%, 560px);
+    transform: none !important;
+  }
+
+  .about-visual {
+    width: 100%;
+  }
+
+  .about-badge {
+    margin: -42px auto 0;
   }
 
   .section-band {
