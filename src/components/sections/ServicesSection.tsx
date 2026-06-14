@@ -6,7 +6,7 @@ const ServicesScene = dynamic(() => import('@/components/3d/ServicesScene'), { s
 
 export default function ServicesSection({ active = true }: { active?: boolean }) {
   return (
-    <section id="services" style={{
+    <section id="services" className="services-section" style={{
       position: 'relative', background: 'linear-gradient(180deg,#031014,#07151c)',
       padding: 'clamp(80px,10vw,140px) 5%', overflow: 'hidden',
     }}>
@@ -14,13 +14,13 @@ export default function ServicesSection({ active = true }: { active?: boolean })
 
       <div style={{ position: 'relative', zIndex: 2 }}>
         {/* Header */}
-        <div style={{
+        <div className="services-header" style={{
           display: 'flex', justifyContent: 'space-between',
           alignItems: 'flex-end', marginBottom: 64, gap: 32, flexWrap: 'wrap',
         }}>
           <div>
             <div className="section-label reveal">What We Do</div>
-            <h2 className="reveal" style={{
+            <h2 className="reveal services-title" style={{
               fontFamily: 'Syne, sans-serif',
               fontSize: 'clamp(2.2rem,5vw,3.8rem)',
               fontWeight: 800, lineHeight: 1.1,
@@ -29,7 +29,7 @@ export default function ServicesSection({ active = true }: { active?: boolean })
               Our <span className="gradient-text">Services</span>
             </h2>
           </div>
-          <p className="reveal" style={{
+          <p className="reveal services-copy" style={{
             fontSize: '1.05rem', color: '#8BA4C8',
             maxWidth: 360, lineHeight: 1.8,
           }}>
@@ -38,9 +38,8 @@ export default function ServicesSection({ active = true }: { active?: boolean })
         </div>
 
         {/* Grid */}
-        <div style={{
+        <div className="services-grid" style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
           gap: 24,
         }}>
           {SERVICES.map((s, i) => (

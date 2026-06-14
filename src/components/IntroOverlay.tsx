@@ -26,33 +26,35 @@ export default function IntroOverlay({ onComplete }: IntroOverlayProps) {
 
   useEffect(() => {
     const context = gsap.context(() => {
+      const compact = window.matchMedia('(max-width: 620px)').matches
+
       gsap.set(beamsRef.current, {
         opacity: 0,
         scaleY: 0.1,
         yPercent: 75,
-        rotateZ: () => gsap.utils.random(-7, 7),
+        rotateZ: () => gsap.utils.random(compact ? -4 : -7, compact ? 4 : 7),
         transformOrigin: '50% 100%',
       })
 
       gsap.set(sparksRef.current, {
         opacity: 0,
-        x: () => gsap.utils.random(-520, 520),
-        y: () => gsap.utils.random(-260, 260),
-        scale: () => gsap.utils.random(0.25, 1.25),
+        x: () => gsap.utils.random(compact ? -180 : -520, compact ? 180 : 520),
+        y: () => gsap.utils.random(compact ? -150 : -260, compact ? 150 : 260),
+        scale: () => gsap.utils.random(0.25, compact ? 0.9 : 1.25),
       })
 
       gsap.set(lettersRef.current, {
         opacity: 0,
-        z: -720,
-        y: 48,
-        rotateX: -64,
-        filter: 'blur(24px)',
-        transformOrigin: '50% 50% -120px',
+        z: compact ? -160 : -720,
+        y: compact ? 22 : 48,
+        rotateX: compact ? -22 : -64,
+        filter: `blur(${compact ? 8 : 24}px)`,
+        transformOrigin: `50% 50% ${compact ? -40 : -120}px`,
       })
 
-      gsap.set([logoRef.current, taglineRef.current], { opacity: 0, y: 18, filter: 'blur(16px)' })
-      gsap.set(wordRef.current, { perspective: 900, transformStyle: 'preserve-3d' })
-      gsap.set(stageRef.current, { scale: 1.08 })
+      gsap.set([logoRef.current, taglineRef.current], { opacity: 0, y: compact ? 10 : 18, filter: `blur(${compact ? 6 : 16}px)` })
+      gsap.set(wordRef.current, { perspective: compact ? 420 : 900, transformStyle: 'preserve-3d' })
+      gsap.set(stageRef.current, { scale: compact ? 1.02 : 1.08 })
       gsap.set(shutterRef.current, { scaleX: 0, transformOrigin: '50% 50%' })
 
       const tl = gsap.timeline({
@@ -72,14 +74,14 @@ export default function IntroOverlay({ onComplete }: IntroOverlayProps) {
 
       tl.to(flashRef.current, { opacity: 0.85, duration: 0.05, ease: 'none' }, 0)
         .to(flashRef.current, { opacity: 0, duration: 0.32, ease: 'power2.out' }, 0.05)
-        .to(stageRef.current, { scale: 1, duration: 3.1, ease: 'power1.out' }, 0)
+        .to(stageRef.current, { scale: 1, duration: compact ? 2.35 : 3.1, ease: 'power1.out' }, 0)
         .to(
           beamsRef.current,
           {
             opacity: () => gsap.utils.random(0.28, 0.88),
-            scaleY: () => gsap.utils.random(1.1, 2.6),
-            yPercent: -22,
-            duration: 1.15,
+            scaleY: () => gsap.utils.random(compact ? 0.8 : 1.1, compact ? 1.7 : 2.6),
+            yPercent: compact ? -8 : -22,
+            duration: compact ? 0.9 : 1.15,
             stagger: { each: 0.018, from: 'center' },
             ease: 'expo.out',
           },
@@ -88,24 +90,24 @@ export default function IntroOverlay({ onComplete }: IntroOverlayProps) {
         .to(
           beamsRef.current,
           {
-            x: () => gsap.utils.random(-42, 42),
+            x: () => gsap.utils.random(compact ? -18 : -42, compact ? 18 : 42),
             opacity: 0,
-            scaleY: 4.6,
-            duration: 0.82,
+            scaleY: compact ? 2.4 : 4.6,
+            duration: compact ? 0.62 : 0.82,
             stagger: { each: 0.012, from: 'edges' },
             ease: 'power4.in',
           },
           0.92,
         )
-        .to(bloomRef.current, { opacity: 1, scale: 1.35, duration: 0.5, ease: 'power2.out' }, 0.24)
-        .to(bloomRef.current, { opacity: 0.24, scale: 2.8, duration: 1.7, ease: 'power2.inOut' }, 0.74)
+        .to(bloomRef.current, { opacity: compact ? 0.72 : 1, scale: compact ? 1.12 : 1.35, duration: 0.5, ease: 'power2.out' }, 0.24)
+        .to(bloomRef.current, { opacity: compact ? 0.16 : 0.24, scale: compact ? 1.8 : 2.8, duration: compact ? 1.15 : 1.7, ease: 'power2.inOut' }, 0.74)
         .to(
           sparksRef.current,
           {
             opacity: () => gsap.utils.random(0.3, 0.95),
-            x: () => gsap.utils.random(-850, 850),
-            y: () => gsap.utils.random(-360, 360),
-            duration: 1.8,
+            x: () => gsap.utils.random(compact ? -300 : -850, compact ? 300 : 850),
+            y: () => gsap.utils.random(compact ? -190 : -360, compact ? 190 : 360),
+            duration: compact ? 1.25 : 1.8,
             stagger: { each: 0.01, from: 'random' },
             ease: 'power2.out',
           },
@@ -120,7 +122,7 @@ export default function IntroOverlay({ onComplete }: IntroOverlayProps) {
             y: 0,
             rotateX: 0,
             filter: 'blur(0px)',
-            duration: 0.95,
+            duration: compact ? 0.72 : 0.95,
             stagger: { each: 0.065, from: 'center' },
             ease: 'expo.out',
           },
@@ -128,7 +130,7 @@ export default function IntroOverlay({ onComplete }: IntroOverlayProps) {
         )
         .fromTo(
           wordRef.current,
-          { scale: 0.94 },
+          { scale: compact ? 0.98 : 0.94 },
           { scale: 1, duration: 1.4, ease: 'power2.out' },
           0.7,
         )
