@@ -853,6 +853,82 @@ form label {
   transition: width 0.1s linear;
 }
 
+.diamond-home-arrow {
+  position: fixed;
+  right: clamp(18px, 4vw, 34px);
+  bottom: clamp(20px, 4vw, 34px);
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(135deg, rgba(20,184,166,0.92), rgba(14,165,233,0.95) 54%, rgba(37,99,235,0.9)),
+    #071722;
+  border: 1px solid rgba(189,248,255,0.46);
+  box-shadow:
+    0 14px 42px rgba(14,165,233,0.34),
+    0 0 0 6px rgba(105,231,255,0.06);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(18px) rotate(45deg) scale(0.82);
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s var(--transition),
+    box-shadow 0.28s ease;
+  z-index: 1200;
+}
+
+.diamond-home-arrow.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) rotate(45deg) scale(1);
+}
+
+.diamond-home-arrow span {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  transform: rotate(-45deg);
+}
+
+.diamond-home-arrow svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #eefcff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 8px rgba(238,252,255,0.6));
+}
+
+.diamond-home-arrow:hover {
+  box-shadow:
+    0 18px 58px rgba(20,184,166,0.44),
+    0 0 0 8px rgba(105,231,255,0.08);
+  transform: translateY(-3px) rotate(45deg) scale(1.05);
+}
+
+.diamond-home-arrow:focus-visible {
+  outline: 2px solid #dffcff;
+  outline-offset: 6px;
+}
+
+@media (max-width: 620px) {
+  .diamond-home-arrow {
+    width: 46px;
+    height: 46px;
+    right: 18px;
+    bottom: 18px;
+  }
+
+  .diamond-home-arrow svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
 /* Premium Tempest opening title card */
 .intro-overlay {
   background: #01040a;
